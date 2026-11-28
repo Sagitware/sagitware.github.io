@@ -25,8 +25,7 @@ const ContentBlock = ({
   direction,
 }: ContentBlockProps) => {
   const scrollTo = (id: string) => {
-    const element = document.getElementById(id) as HTMLDivElement;
-    element.scrollIntoView({
+    document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
     });
   };
@@ -40,10 +39,12 @@ const ContentBlock = ({
           id={id}
           direction={direction}
         >
-          <Col lg={11} md={11} sm={12} xs={24}>
-            <SvgIcon src={icon} width="100%" height="100%" />
-          </Col>
-          <Col lg={11} md={11} sm={11} xs={24}>
+          {icon && (
+            <Col lg={11} md={11} sm={12} xs={24}>
+              <SvgIcon src={icon} width="100%" height="100%" />
+            </Col>
+          )}
+          <Col lg={icon ? 11 : 24} md={icon ? 11 : 24} sm={icon ? 11 : 24} xs={24}>
             <ContentWrapper>
               <h6>{title}</h6>
               <Content>{content}</Content>
