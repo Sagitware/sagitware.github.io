@@ -5,6 +5,18 @@
     {
       "title": "fig-dicom",
       "content": "An app for working with DICOM medical images."
+    },
+    {
+      "title": "MIWS",
+      "content": "Medical imaging workstation for CT and MRI post-processing."
+    },
+    {
+      "title": "emrai",
+      "content": "AI assistant for electronic medical records (EMR)."
+    },
+    {
+      "title": "ativa",
+      "content": "Quality assurance for home care."
     }
   ]
 }

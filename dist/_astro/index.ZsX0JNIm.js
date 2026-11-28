@@ -1252,6 +1252,10 @@ import{j as A}from"./jsx-runtime.D_zvdyIk.js";import{R as Ct,r as I}from"./index
   display: flex;
   justify-content: space-between;
   max-width: 100%;
+
+  > .ant-row {
+    width: 100%;
+  }
 `,Je=X("h6")`
   font-size: 15px;
   line-height: 1rem;

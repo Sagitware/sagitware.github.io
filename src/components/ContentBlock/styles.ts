@@ -32,6 +32,10 @@ export const ServiceWrapper = styled("div")`
   display: flex;
   justify-content: space-between;
   max-width: 100%;
+
+  > .ant-row {
+    width: 100%;
+  }
 `;
 
 export const MinTitle = styled("h6")`
