@@ -1,9 +1,14 @@
 ---
 export interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = "Sagitware" } = Astro.props;
+const {
+  title = "Sagitware LLC",
+  description = "Sagitware LLC delivers software solutions and services for the healthcare industry.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -12,8 +17,16 @@ const { title = "Sagitware" } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#18216d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sagitware LLC" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.ico" />
   </head>
   <body>
     <slot />

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Row, Col, Drawer } from "antd";
 import Container from "../../common/Container";
-import { SvgIcon } from "../../common/SvgIcon";
 import { Button } from "../../common/Button";
 import {
   HeaderSection,
@@ -13,7 +12,14 @@ import {
   Label,
   Outline,
   Span,
+  Wordmark,
 } from "./styles";
+
+// Add an entry here once the matching section (an element with that id)
+// exists on the page, e.g. { id: "about", label: "About" }.
+const NAV_ITEMS: { id: string; label: string }[] = [
+  { id: "product", label: "Products" },
+];
 
 const Header = () => {
   const [visible, setVisibility] = useState(false);
@@ -24,31 +30,30 @@ const Header = () => {
 
   const MenuItem = () => {
     const scrollTo = (id: string) => {
-      const element = document.getElementById(id) as HTMLDivElement;
-      element.scrollIntoView({
+      document.getElementById(id)?.scrollIntoView({
         behavior: "smooth",
       });
       setVisibility(false);
     };
     return (
       <>
-        <CustomNavLinkSmall onClick={() => scrollTo("about")}>
-          <Span>About</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall onClick={() => scrollTo("mission")}>
-          <Span>Mission</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall onClick={() => scrollTo("product")}>
-          <Span>Product</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall
-          style={{ width: "180px" }}
-          onClick={() => scrollTo("contact")}
-        >
-          <Span>
-            <Button>Contact</Button>
-          </Span>
-        </CustomNavLinkSmall>
+        {NAV_ITEMS.map(({ id, label }) =>
+          id === "contact" ? (
+            <CustomNavLinkSmall
+              key={id}
+              style={{ width: "180px" }}
+              onClick={() => scrollTo(id)}
+            >
+              <Span>
+                <Button>{label}</Button>
+              </Span>
+            </CustomNavLinkSmall>
+          ) : (
+            <CustomNavLinkSmall key={id} onClick={() => scrollTo(id)}>
+              <Span>{label}</Span>
+            </CustomNavLinkSmall>
+          )
+        )}
       </>
     );
   };
@@ -57,15 +62,19 @@ const Header = () => {
     <HeaderSection>
       <Container>
         <Row justify="space-between">
-          <LogoContainer href="/" aria-label="homepage">
-            <SvgIcon src="logo.svg" width="101px" height="64px" />
+          <LogoContainer href="/" aria-label="Sagitware LLC home">
+            <Wordmark>Sagitware</Wordmark>
           </LogoContainer>
-          <NotHidden>
-            <MenuItem />
-          </NotHidden>
-          <Burger onClick={toggleButton}>
-            <Outline />
-          </Burger>
+          {NAV_ITEMS.length > 0 && (
+            <>
+              <NotHidden>
+                <MenuItem />
+              </NotHidden>
+              <Burger onClick={toggleButton}>
+                <Outline />
+              </Burger>
+            </>
+          )}
         </Row>
         <Drawer closable={false} open={visible} onClose={toggleButton}>
           <Col style={{ marginBottom: "2.5rem" }}>

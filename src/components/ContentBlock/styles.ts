@@ -32,6 +32,10 @@ export const ServiceWrapper = styled("div")`
   display: flex;
   justify-content: space-between;
   max-width: 100%;
+
+  > .ant-row {
+    width: 100%;
+  }
 `;
 
 export const MinTitle = styled("h6")`
@@ -40,7 +44,7 @@ export const MinTitle = styled("h6")`
   padding: 0.5rem 0;
   text-transform: uppercase;
   color: #000;
-  font-family: "Motiva Sans Light", sans-serif;
+  font-family: inherit;
 `;
 
 export const MinPara = styled("p")`

@@ -94,3 +94,10 @@ export const Span = styled.span<SpanProps>`
     text-decoration: rgb(255, 130, 92) wavy underline;
   }
 `;
+export const Wordmark = styled("span")`
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #18216d;
+  line-height: 64px;
+`;

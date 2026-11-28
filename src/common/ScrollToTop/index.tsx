@@ -23,8 +23,7 @@ const ScrollToTop = () => {
   }, [checkScrollTop]);
 
   const scrollUp = () => {
-    const element = document.getElementById("intro") as HTMLDivElement;
-    element.scrollIntoView({
+    document.getElementById("intro")?.scrollIntoView({
       behavior: "smooth",
       block: "end",
       inline: "nearest",
@@ -33,7 +32,7 @@ const ScrollToTop = () => {
 
   return (
     <ScrollUpContainer onClick={scrollUp} show={showScroll}>
-      <SvgIcon src="scroll-top.svg" width="20px" height="20px" />
+      <SvgIcon src="scroll-top.svg" width="20px" height="20px" alt="Back to top" />
     </ScrollUpContainer>
   );
 };
