@@ -17,7 +17,9 @@ import {
 
 // Add an entry here once the matching section (an element with that id)
 // exists on the page, e.g. { id: "about", label: "About" }.
-const NAV_ITEMS: { id: string; label: string }[] = [];
+const NAV_ITEMS: { id: string; label: string }[] = [
+  { id: "product", label: "Products" },
+];
 
 const Header = () => {
   const [visible, setVisibility] = useState(false);

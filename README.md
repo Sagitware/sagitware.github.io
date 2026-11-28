@@ -7,6 +7,7 @@ Source for [sagitware.com](https://sagitware.com), built with [Astro](https://as
 Page copy lives in JSON files under `src/content/`:
 
 - `IntroContent.json`: the hero section at the top of the home page
+- `ProductContent.json`: the Products section
 
 Page title and meta description are set in `src/pages/index.astro` (passed to `src/layouts/Layout.astro`).
 

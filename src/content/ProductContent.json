@@ -1,0 +1,10 @@
+{
+  "title": "Products",
+  "text": "Software built by Sagitware for healthcare.",
+  "section": [
+    {
+      "title": "fig-dicom",
+      "content": "An app for working with DICOM medical images."
+    }
+  ]
+}

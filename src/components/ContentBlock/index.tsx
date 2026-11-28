@@ -80,17 +80,19 @@ const ContentBlock = ({
                           item: {
                             title: string;
                             content: string;
-                            icon: string;
+                            icon?: string;
                           },
                           id: number
                         ) => {
                           return (
                             <Col key={id} span={11}>
-                              <SvgIcon
-                                src={item.icon}
-                                width="60px"
-                                height="60px"
-                              />
+                              {item.icon && (
+                                <SvgIcon
+                                  src={item.icon}
+                                  width="60px"
+                                  height="60px"
+                                />
+                              )}
                               <MinTitle>{item.title}</MinTitle>
                               <MinPara>{item.content}</MinPara>
                             </Col>
